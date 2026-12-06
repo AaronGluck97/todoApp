@@ -3,7 +3,7 @@ import type { UpdateTodoRequest } from "../../../todo-be/src/types/updateTodoReq
 
 export async function fetchTodos(){
   try {
-    const res = await fetch('http://localhost:3001/api/todos');
+    const res = await fetch('/api/todos');
     if (!res.ok) {
       throw new Error(`Response status: ${res.status}`);
     }
@@ -18,7 +18,7 @@ export async function fetchTodos(){
 // get by id
 export async function fetchATodo(id: number) {
   try {
-    const res = await fetch(`http://localhost:3001/api/todos/${id}`);
+    const res = await fetch(`/api/todos/${id}`);
     if (!res.ok) {
       throw new Error(`Response status: ${res.status}`);
     }
@@ -35,7 +35,7 @@ export async function addATodo(todoText: string) {
 
   try {
 
-    const res = await fetch(`http://localhost:3001/api/todos/`, {
+    const res = await fetch(`/api/todos/`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ text: todoText })
@@ -55,7 +55,7 @@ export async function addATodo(todoText: string) {
 //edit
 export async function updateATodo(id: number, update: UpdateTodoRequest){
   try {
-    const res = await fetch(`http://localhost:3001/api/todos/${id}`, {
+    const res = await fetch(`/api/todos/${id}`, {
       method: 'PUT',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(update)
@@ -74,7 +74,7 @@ export async function updateATodo(id: number, update: UpdateTodoRequest){
 //delete
 export async function DeleteATodo(id: number) {
   try {
-    const res = await fetch(`http://localhost:3001/api/todos/${id}`, { method: 'DELETE' });
+    const res = await fetch(`/api/todos/${id}`, { method: 'DELETE' });
     if (!res.ok) {
       throw new Error(`Response status: ${res.status}`);
     }

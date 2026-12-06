@@ -18,6 +18,10 @@ app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
 // Routes
+if (process.env.TODO_STATIC_DIR) {
+  app.use(express.static(process.env.TODO_STATIC_DIR));
+}
+
 app.get('/', (req: any, res: any) => {
   res.json({ message: 'Todo API Server is running!' });
 });

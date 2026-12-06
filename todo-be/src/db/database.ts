@@ -5,7 +5,7 @@ import path from 'path';
 const sqlite = sqlite3.verbose();
 
 // Database file path
-const dbPath = path.join(__dirname, '../../todos.db');
+const dbPath = process.env.TODO_DB_PATH || path.join(__dirname, '../../todos.db');
 
 // Initialize database
 const db = new sqlite.Database(dbPath, (err: Error | null) => {
