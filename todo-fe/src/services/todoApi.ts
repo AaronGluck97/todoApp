@@ -1,4 +1,3 @@
-import type { Todo } from "../../../todo-be/src/types/todo";
 import type { UpdateTodoRequest } from "../../../todo-be/src/types/updateTodoRequest";
 
 export async function fetchTodos(){

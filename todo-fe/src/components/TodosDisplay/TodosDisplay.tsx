@@ -1,7 +1,4 @@
 import { fetchTodos } from '../../services/todoApi.ts';
-import { addATodo } from '../../services/todoApi.ts';
-import { fetchATodo } from '../../services/todoApi.ts';
-import { DeleteATodo } from '../../services/todoApi.ts';
 import type { Todo } from "../../../../todo-be/src/types/todo.ts"
 import TodoCard from '../TodoCard/TodoCard.tsx';
 import { useEffect, useState } from 'react';

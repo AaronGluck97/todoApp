@@ -1,5 +1,4 @@
 import type { FunctionComponent } from "react";
-import styles from "./Button.module.scss"
 
 interface IButtonProps{
     text:string;

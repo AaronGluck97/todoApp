@@ -1,10 +1,8 @@
 import styles from "./Head.module.scss"
 import FormModal from "../FormModal/FormModal.tsx";
-import loadform from "../FormModal/FormModal.tsx"
 import type { Todo } from "../../../../todo-be/src/types/todo.ts";
 import { addATodo } from "../../services/todoApi.ts";
 import type { FunctionComponent } from "react";
-import Button from "../shared/Button.tsx";
 
 interface IHeadProps {
     todos: Todo[],

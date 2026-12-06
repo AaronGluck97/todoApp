@@ -1,11 +1,8 @@
 import Popup from "reactjs-popup";
 import styles from "./FormModal.module.scss";
 import type { FunctionComponent } from "react";
-import { useEffect, useState } from "react";
-import { addATodo } from '../../services/todoApi.ts';
-import { updateATodo } from "../../services/todoApi.ts";
+import { useState } from "react";
 import type { Todo } from "../../../../todo-be/src/types/todo.ts";
-import type { UpdateTodoRequest } from "../../../../todo-be/src/types/updateTodoRequest.ts";
 import Button from "../shared/Button.tsx";
 
 
@@ -37,13 +34,13 @@ const FormModal: FunctionComponent<IFormProps> = ({ todo, action }) => {
                     <h3>{todo ? "Edit Todo" : "Add a Todo"}</h3>
                     <label className={styles.todoMoc}>Todo: <textarea value={text} onChange={(e) => setText(e.target.value)}></textarea></label>
                     <div className={styles.buttonContainer}>
-                        <button className={styles.secondary} onClick={(e) => {
+                        <button className={styles.secondary} onClick={() => {
                             setText(todo ? todo.text : "");
                             setOpen(false);
                         }
                         }>cancel</button>
 
-                        <button className={styles.primary} onClick={(e) => {
+                        <button className={styles.primary} onClick={() => {
                             if (!text.trim()) {
                                 alert("no text entered");
                                 return;
